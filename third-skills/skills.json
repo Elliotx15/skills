@@ -1,17 +1,22 @@
 {
-  "skillsCliVersion": "1.7.2",
   "sources": [
     {
       "repository": "https://github.com/mattpocock/skills",
       "version": "v1.3.1",
-      "commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
-      "skills": ["grilling", "to-spec", "to-tickets", "tdd", "handoff"]
+      "skills": [
+        "skills/productivity/grilling",
+        "skills/engineering/to-spec",
+        "skills/engineering/to-tickets",
+        "skills/engineering/tdd",
+        "skills/productivity/handoff"
+      ]
     },
     {
       "repository": "https://github.com/obra/superpowers",
       "version": "v7.0.0",
-      "commit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
-      "skills": ["using-git-worktrees"]
+      "skills": [
+        "skills/using-git-worktrees"
+      ]
     }
   ]
 }

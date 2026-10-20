@@ -1,0 +1,24 @@
+{
+  "name": "@elliotx15/skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codex skills and pinned third-party skill sources",
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "skills:list": "skills add . --list",
+    "sync:third": "node scripts/sync-third-skills.mjs",
+    "check:third": "node scripts/sync-third-skills.mjs --check",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm test",
+    "preversion": "npm run check",
+    "version:patch": "npm version patch --no-git-tag-version",
+    "version:minor": "npm version minor --no-git-tag-version",
+    "version:major": "npm version major --no-git-tag-version"
+  },
+  "devDependencies": {
+    "skills": "1.7.2"
+  }
+}
