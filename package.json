@@ -2,7 +2,7 @@
   "name": "@elliotx15/skills",
   "version": "0.1.0",
   "private": true,
-  "description": "Codex skills and pinned third-party skill sources",
+  "description": "General-purpose agent skills and pinned third-party skill sources",
   "type": "module",
   "engines": {
     "node": ">=22.20.0"

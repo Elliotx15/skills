@@ -1,22 +1,24 @@
 # Skills
 
-面向 Codex 的 skill 集合，包含自定义开发工作流和固定版本的第三方 skill。
+面向通用 agent 的 skill 集合，包含自定义开发工作流和固定版本的第三方 skill。
 
 ## 安装
 
 依赖：Git、Node.js >= 22.20.0（含 npm/npx），以及本仓库的 GitHub SSH 访问权限。
 
-全局安装全部 8 个 skill，可在任意目录执行：
+全局安装全部 8 个 skill 到 `~/.agents/skills/`，可在任意目录执行：
 
 ```bash
-npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent codex --global --copy --yes
+npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent universal --global --copy --yes
 ```
 
-项目级安装，在目标项目根目录执行：
+项目级安装到 `<项目>/.agents/skills/`，在目标项目根目录执行：
 
 ```bash
-npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent codex --copy --yes
+npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent universal --copy --yes
 ```
+
+使用前需确认当前 agent 支持从上述目录加载 skill。
 
 自研 skill 和第三方副本均从本仓库安装，无需单独运行依赖安装脚本。远程安装使用已推送到默认分支的内容；重新执行对应命令可更新已安装副本。第三方版本由本仓库维护，上游发布新版本不会自动改变这里的副本。
 
@@ -79,7 +81,7 @@ npm ci
 发布时，Git 标签使用与包版本对应的 `v<版本号>`。标签创建并推送后，可以固定安装该版本；例如发布 `v0.1.0` 后：
 
 ```bash
-npx skills@1.7.2 add https://github.com/Elliotx15/skills/tree/v0.1.0 --skill '*' --agent codex --global --copy --yes
+npx skills@1.7.2 add https://github.com/Elliotx15/skills/tree/v0.1.0 --skill '*' --agent universal --global --copy --yes
 ```
 
 这里的 `skills@1.7.2` 是安装工具版本，`v0.1.0` 是本仓库版本，实际下载内容由安装源的 Git 标签或 commit 决定。

@@ -1,15 +1,15 @@
 ---
 name: dw-impl
-description: 基于 spec 和可选 tickets 实现任务，按依赖图委派 Codex 内置 subagent 并按需集成成果，或直接使用 TDD 完成实现。
+description: 基于 spec 和可选 tickets 实现任务，按依赖图委派 subagent 并按需集成成果，或直接使用 TDD 完成实现。
 ---
 
 # DW Impl
 
 ## 依赖与调用约定
 
-- 按步骤使用已安装的 `$tdd`、`$using-git-worktrees`，仅加载当前步骤需要的 skill。需要的 skill 不可用时，报告缺失项并停止依赖它的步骤。
-- 有 tickets 时，由主 Codex 使用当前环境提供的内置 subagent 工具进行派发、续接、等待和结果汇总。所需能力不可用时，报告阻塞。
-- 子代理的并发数量遵循当前 Codex 环境的限制，不写死并发数。
+- 按步骤使用已安装的 `tdd`、`using-git-worktrees` skill，通过当前环境支持的方式加载和执行。仅加载当前步骤需要的 skill；需要的 skill 不可用时，报告缺失项并停止依赖它的步骤。
+- 有 tickets 时，由主 agent 使用当前环境提供的 subagent 能力进行派发、续接、等待和结果汇总。所需能力不可用时，报告阻塞。
+- 子代理的并发数量遵循当前运行环境的限制，不写死并发数。
 
 ## 步骤
 
@@ -18,7 +18,7 @@ description: 基于 spec 和可选 tickets 实现任务，按依赖图委派 Cod
 3. 根据 tickets 情况执行：
    - 有未完成 tickets：执行下方“tickets 编排与集成”。
    - 全部 tickets 为 `done`：执行下方“task 整体验收”。
-   - 没有 tickets：基于 spec，使用 `$using-git-worktrees` 创建或复用各相关 repo 的任务分支和任务主 worktree；全部就绪后，再使用 `$tdd` 实现。测试 seam 已预先批准。实现后执行下方“task 整体验收”。说明文件不计为 ticket。
+   - 没有 tickets：基于 spec，使用 `using-git-worktrees` skill 创建或复用各相关 repo 的任务分支和任务主 worktree；全部就绪后，再使用 `tdd` skill 实现。测试 seam 已预先批准。实现后执行下方“task 整体验收”。说明文件不计为 ticket。
 
 ## 测试与验收依据
 
@@ -29,7 +29,7 @@ description: 基于 spec 和可选 tickets 实现任务，按依赖图委派 Cod
 
 ## worktree 分配
 
-每个 repo 使用一个任务分支和一个任务主 worktree。主 Codex 根据依赖关系、改动重叠和实际并发情况分配 worktree，不按整个 task 中修改该 repo 的 ticket 总数预先固定模式。
+每个 repo 使用一个任务分支和一个任务主 worktree。主 agent 根据依赖关系、改动重叠和实际并发情况分配 worktree，不按整个 task 中修改该 repo 的 ticket 总数预先固定模式。
 
 - 同 repo 串行执行：各 ticket 可以共用任务分支和任务主 worktree，不另建 ticket 分支和 worktree。
 - 同 repo 并行执行：各并行 ticket 使用独立分支和 worktree，基于对应任务分支创建；任务主 worktree 用于接收合流。
@@ -43,14 +43,14 @@ description: 基于 spec 和可选 tickets 实现任务，按依赖图委派 Cod
 
 subagent 仅在同一 task 内复用，续接原会话上下文；无法续接时让用户决定。
 
-1. 主 Codex 使用 `$using-git-worktrees` 创建或复用各 repo 的任务分支和任务主 worktree。
+1. 主 agent 使用 `using-git-worktrees` skill 创建或复用各 repo 的任务分支和任务主 worktree。
 2. 按依赖图派发：全部前置票为 `done` 后，每张 ticket 使用一个实现 subagent，续跑或修复时复用原 subagent。无依赖的 tickets 可以并行，包括同 repo 的 tickets。
 3. 派发时逐仓指定分支和 worktree：
    - 使用任务主 worktree 的 repo：由实现 subagent 直接复用。
-   - 使用独立并行 worktree 的 repo：主 Codex 分配 ticket 分支名和 worktree 路径，由实现 subagent 创建或复用。
+   - 使用独立并行 worktree 的 repo：主 agent 分配 ticket 分支名和 worktree 路径，由实现 subagent 创建或复用。
    - 执行中、待集成或已阻塞的票不重复派发。
 4. 实现成功后，仅对使用独立并行 worktree 的 repo 派发合并 subagent。同一 repo 的各票合并复用同一个合并 subagent，串行执行；合并 subagent 负责处理冲突及合并后的测试验收。
-5. 主 Codex 按本票文档核对各 repo 的结果：
+5. 主 agent 按本票文档核对各 repo 的结果：
    - 使用任务主 worktree 的 repo：改动已提交，并通过测试与验收。
    - 使用独立并行 worktree 的 repo：改动已提交、合入任务分支，并通过合并后的测试与验收。
    - 所有相关 repo 均满足条件后，将原始 ticket 的 `Status` 改为 `done`，立即派发新解锁且满足 worktree 独占条件的票。
@@ -60,7 +60,7 @@ subagent 仅在同一 task 内复用，续接原会话上下文；无法续接�
 
 ## 临时 worktree 清理
 
-并行 ticket 在某 repo 的成果合流并通过验收后，主 Codex 确认以下条件：
+并行 ticket 在某 repo 的成果合流并通过验收后，主 agent 确认以下条件：
 
 - 对应执行方已结束对该 worktree 的操作。
 - 需要保留的代码成果均已提交并合入任务分支。
@@ -74,7 +74,7 @@ subagent 仅在同一 task 内复用，续接原会话上下文；无法续接�
 
 ## task 整体验收
 
-1. 主 Codex 在各 repo 的任务主 worktree 中，依据 spec 和所有 tickets 文档执行整体测试与验收；没有 tickets 时，以 spec 为准。全部 tickets 为 `done` 不等于 task 验收通过。
+1. 主 agent 在各 repo 的任务主 worktree 中，依据 spec 和所有 tickets 文档执行整体测试与验收；没有 tickets 时，以 spec 为准。全部 tickets 为 `done` 不等于 task 验收通过。
 2. 没有 tickets 时，通过验收后，在各相关任务主 worktree 中仅提交本次实现改动。
 3. 通过后汇总各 repo 的任务分支、worktree、提交、测试验收及临时 worktree 清理结果，明确 task 整体验收结果。未通过或需用户决策时，保留成果并汇报阻塞原因，不报告 task 完成。
 
@@ -108,20 +108,20 @@ subagent 仅在同一 task 内复用，续接原会话上下文；无法续接�
 
 ```text
 基于 spec（<文件绝对路径>）和 tickets（<目录绝对路径>），
-使用 $tdd 实现并验收 ticket <编号>。测试 seam 已预先批准。
+使用 `tdd` skill 实现并验收 ticket <编号>。测试 seam 已预先批准。
 本票所有测试与验收以本票文档为准，具体用例仅验证已约定要求，不自行增减或改变测试要求与验收标准。
 文档仍有待确认项，或缺项、歧义、冲突导致无法确定标准时，报告阻塞，不自行推定。
 
 使用任务主 worktree 的 repo：
 <repo 来源绝对路径 → 任务主 worktree 绝对路径；任务分支：<分支名>>
 
-复用主 Codex 已准备的任务分支与 worktree，在其中实现、测试与验收，
+复用主 agent 已准备的任务分支与 worktree，在其中实现、测试与验收，
 仅提交本票改动，不另建 ticket 分支或 worktree。
 
 使用独立并行 worktree 的 repo：
 <repo 来源绝对路径 → ticket worktree 绝对路径；ticket 分支：<分支名>；任务分支：<分支名>>
 
-使用 $using-git-worktrees 创建或复用指定的 ticket worktree。
+使用 `using-git-worktrees` skill 创建或复用指定的 ticket worktree。
 首次创建 ticket 分支与 worktree，分支基于对应任务分支。
 验收后仅提交本票改动，再将最新任务分支合入 ticket 分支，
 重新测试与验收，并提交必要修复。

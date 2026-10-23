@@ -1,9 +1,9 @@
 # Dev Workflow
 
-面向 Codex CLI 和桌面 App 的软件开发工作流 skills：
+面向通用 agent 的软件开发工作流 skills：
 
 - [dw-spec](dw-spec/SKILL.md)：对齐需求与方案，生成本地 spec，并按需拆分 tickets，交给用户审阅。
-- [dw-impl](dw-impl/SKILL.md)：基于 spec 和可选 tickets，在任务专属 worktree 中实现、验收并提交代码；有 tickets 时，通过 Codex 内置 subagent 按依赖图编排与集成。
+- [dw-impl](dw-impl/SKILL.md)：基于 spec 和可选 tickets，在任务专属 worktree 中实现、验收并提交代码；有 tickets 时，使用当前环境提供的 subagent 能力按依赖图编排与集成。
 
 两个 skill 统一使用 [package.json](../../package.json) 的 `version`。升级方式见 [自研 Skill 版本](../../README.md#自研-skill-版本)。
 
@@ -13,21 +13,23 @@
 
 依赖：Git、Node.js >= 22.20.0（含 npm/npx），以及本仓库的 GitHub SSH 访问权限。远程安装使用已推送到默认分支的内容。
 
-全局安装，可在任意目录执行：
+全局安装到 `~/.agents/skills/`，可在任意目录执行：
 
 ```bash
-npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent codex --global --copy --yes
+npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent universal --global --copy --yes
 ```
 
-项目级安装，在目标项目根目录执行：
+项目级安装到 `<项目>/.agents/skills/`，在目标项目根目录执行：
 
 ```bash
-npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent codex --copy --yes
+npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent universal --copy --yes
 ```
+
+使用前需确认当前 agent 支持从上述目录加载 skill。
 
 修改仓库中的 skill 并推送到远程默认分支后，重新执行对应命令更新已安装副本。
 
-执行有 tickets 的 `dw-impl` 流程需要当前 Codex 环境提供内置 subagent 能力。
+执行有 tickets 的 `dw-impl` 流程需要当前环境提供 subagent 能力。
 
 ## 第三方依赖
 
