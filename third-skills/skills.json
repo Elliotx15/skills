@@ -2,7 +2,7 @@
   "sources": [
     {
       "repository": "https://github.com/mattpocock/skills",
-      "version": "v1.3.1",
+      "version": "v1.3.2",
       "skills": [
         "skills/productivity/grilling",
         "skills/engineering/to-spec",
