@@ -5,6 +5,7 @@
       "version": "v1.3.2",
       "skills": [
         "skills/productivity/grilling",
+        "skills/engineering/domain-modeling",
         "skills/engineering/to-spec",
         "skills/engineering/to-tickets",
         "skills/engineering/tdd",

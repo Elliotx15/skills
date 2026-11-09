@@ -6,7 +6,7 @@
 
 依赖：Git、Node.js >= 22.20.0（含 npm/npx），以及本仓库的 GitHub SSH 访问权限。
 
-全局安装全部 8 个 skill 到 `~/.agents/skills/`，可在任意目录执行：
+全局安装全部 9 个 skill 到 `~/.agents/skills/`，可在任意目录执行：
 
 ```bash
 npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent universal --global --copy --yes
@@ -34,13 +34,14 @@ npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent uni
 以下目录保存完整的指定版本 skill 目录副本。仓库地址、版本标签和上游路径统一记录在 [依赖清单](third-skills/skills.json)。
 
 - **[grilling](skills/third-party/grilling/SKILL.md)**：通过多轮追问检验想法与方案，澄清关键决策，形成共同理解。
+- **[domain-modeling](skills/third-party/domain-modeling/SKILL.md)**：澄清领域术语，以具体场景检验概念边界，并维护术语表和架构决策记录（ADR）。
 - **[to-spec](skills/third-party/to-spec/SKILL.md)**：将已有讨论整理为包含需求、实现决策和测试方案的 spec。
 - **[to-tickets](skills/third-party/to-tickets/SKILL.md)**：将计划或 spec 拆分为可独立验证、具有明确依赖关系的 tickets。
 - **[tdd](skills/third-party/tdd/SKILL.md)**：通过先写失败测试、再完成最小实现的循环，以测试驱动功能开发与缺陷修复。
 - **[handoff](skills/third-party/handoff/SKILL.md)**：将当前会话整理为交接文档，供新会话或其他 agent 继续工作。
 - **[using-git-worktrees](skills/third-party/using-git-worktrees/SKILL.md)**：创建或复用 Git worktree，为开发任务提供隔离工作区。
 
-第三方正文和元数据保留上游原样。本仓库只收录清单中的 6 个第三方 skill；它们在特定场景下提到的其他 skill（如 `setup-matt-pocock-skills`、`codebase-design`、`code-review`）不会被递归安装。开发工作流的调用约定见 [Dev Workflow](skills/dev-workflow/README.md)。
+第三方正文和元数据保留上游原样。本仓库只收录清单中的 7 个第三方 skill；它们在特定场景下提到的其他 skill（如 `setup-matt-pocock-skills`、`codebase-design`、`code-review`）不会被递归安装。开发工作流的调用约定见 [Dev Workflow](skills/dev-workflow/README.md)。
 
 ## 本地维护
 
