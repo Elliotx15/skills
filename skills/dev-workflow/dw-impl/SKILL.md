@@ -13,7 +13,7 @@ description: 基于 spec 和可选 tickets 实现任务，按依赖图委派 sub
 
 ## 步骤
 
-1. 接受 spec 文件路径或 task name。提供 task name 时，从当前目录的 `.issues/` 定位；无法确定时让用户决定。
+1. 接受 spec 文件路径或 task name。提供 spec 路径时按该路径定位；提供 task name 时，从会话初始工作目录的 `.issues/<task name>/` 定位；无法确定时让用户决定。
 2. 检查 spec、tickets 是否符合下方路径约束且属于同一 task，不符合则说明理由并结束。tickets 目录可以不存在。读取 spec、tickets 及状态说明，确认涉及 repo、依赖与验收要求。
 3. 根据 tickets 情况执行：
    - 有未完成 tickets：执行下方“tickets 编排与集成”。
@@ -84,7 +84,9 @@ subagent 仅在同一 task 内复用，续接原会话上下文；无法续接�
 - tickets：`.issues/<task name>/tickets/`。
 - worktrees：`.issues/<task name>/worktrees/`。
 
-路径统一锚定已确定的任务目录：
+定位 spec 后，将其所在的 `.issues/<task name>/` 解析为绝对路径并固定为任务目录。tickets 和 worktrees 均位于此目录下，不因进入 repo、切换 worktree 或委派 subagent 而重新定位。
+
+在已确定的任务目录下：
 
 - 每个 repo 的任务主 worktree 命名为 `wt-<repo name>`。
 - 并行 ticket 的独立 worktree 命名为 `wt-<repo name>-<NN>`，`NN` 使用 ticket 编号。

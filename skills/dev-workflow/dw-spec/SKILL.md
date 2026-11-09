@@ -29,7 +29,9 @@ description: 对齐需求与方案，生成本地 spec，并按需拆分 tickets
 
 ## 产物路径约束
 
-路径相对于目标项目根目录：
+流程开始时，从会话上下文确定并记录会话初始工作目录的绝对路径，作为产物根目录。单 repo 和多 repo 任务均使用此根目录；后续进入 repo 或 worktree 不改变它。
+
+以下路径均相对于产物根目录。调用 `to-spec`、`to-tickets` 时，传入解析后的绝对路径：
 
 - spec：`.issues/<task name>/spec.md`
 - tickets：`.issues/<task name>/tickets/<NN>-<short-name>.md`，每张 ticket 一个文件，按依赖顺序编号。
