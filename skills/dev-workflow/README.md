@@ -4,12 +4,13 @@
 
 - [dw-spec](dw-spec/SKILL.md)：对齐需求与方案，生成本地 spec，并按需拆分 tickets，交给用户审阅。
 - [dw-impl](dw-impl/SKILL.md)：基于 spec 和可选 tickets，在任务专属 worktree 中实现、验收并提交代码；有 tickets 时，使用当前环境提供的 subagent 能力按依赖图编排与集成。
+- [dw-fix](dw-fix/SKILL.md)：基于 spec 和代码处理 PR/MR review 评论，提交和推送修复，回复、解决讨论并留痕。
 
-两个 skill 统一使用 [package.json](../../package.json) 的 `version`。升级方式见 [自研 Skill 版本](../../README.md#自研-skill-版本)。
+三个 skill 统一使用 [package.json](../../package.json) 的 `version`。升级方式见 [自研 Skill 版本](../../README.md#自研-skill-版本)。
 
 ## 安装
 
-自研工作流和第三方依赖已包含在同一仓库中，使用下面的命令一次安装全部 10 个 skill。
+自研工作流和第三方依赖已包含在同一仓库中，使用下面的命令一次安装全部 11 个 skill。
 
 依赖：Git、Node.js >= 22.20.0（含 npm/npx），以及本仓库的 GitHub SSH 访问权限。远程安装使用已推送到默认分支的内容。
 
