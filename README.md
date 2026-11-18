@@ -26,7 +26,7 @@ npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent uni
 
 - **[dw-spec](skills/dev-workflow/dw-spec/SKILL.md)**：对齐需求与方案，生成本地 spec，并按需拆分 tickets，供用户审阅。
 - **[dw-impl](skills/dev-workflow/dw-impl/SKILL.md)**：基于 spec 和可选 tickets，在任务专属 worktree 中完成实现、集成、测试验收与代码提交。
-- **[dw-fix](skills/dev-workflow/dw-fix/SKILL.md)**：基于 spec 和代码处理 PR/MR review 评论，提交和推送修复，回复、解决讨论并留痕。
+- **[dw-fix](skills/dev-workflow/dw-fix/SKILL.md)**：按 repo 复用专属读取和修复 subagent，基于 spec 和代码处理 PR/MR review 评论，推送修复、回复、解决讨论并留痕。
 
 三个自研 skill 使用统一版本，以 [package.json](package.json) 的 `version` 为准。
 

@@ -4,7 +4,7 @@
 
 - [dw-spec](dw-spec/SKILL.md)：对齐需求与方案，生成本地 spec，并按需拆分 tickets，交给用户审阅。
 - [dw-impl](dw-impl/SKILL.md)：基于 spec 和可选 tickets，在任务专属 worktree 中实现、验收并提交代码；有 tickets 时，使用当前环境提供的 subagent 能力按依赖图编排与集成。
-- [dw-fix](dw-fix/SKILL.md)：基于 spec 和代码处理 PR/MR review 评论，提交和推送修复，回复、解决讨论并留痕。
+- [dw-fix](dw-fix/SKILL.md)：按 repo 复用专属读取和修复 subagent，基于 spec 和代码处理 PR/MR review 评论，推送修复、回复、解决讨论并留痕。
 
 三个 skill 统一使用 [package.json](../../package.json) 的 `version`。升级方式见 [自研 Skill 版本](../../README.md#自研-skill-版本)。
 
@@ -30,7 +30,7 @@ npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent uni
 
 修改仓库中的 skill 并推送到远程默认分支后，重新执行对应命令更新已安装副本。
 
-执行有 tickets 的 `dw-impl` 流程需要当前环境提供 subagent 能力。
+执行有 tickets 的 `dw-impl` 流程或 `dw-fix` 需要当前环境提供 subagent 及续接能力。
 
 ## 第三方依赖
 

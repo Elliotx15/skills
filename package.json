@@ -1,6 +1,6 @@
 {
   "name": "@elliotx15/skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "General-purpose agent skills and pinned third-party skill sources",
   "type": "module",
