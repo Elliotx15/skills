@@ -30,7 +30,7 @@ npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent uni
 
 修改仓库中的 skill 并推送到远程默认分支后，重新执行对应命令更新已安装副本。
 
-执行有 tickets 的 `dw-impl` 流程或 `dw-fix` 需要当前环境提供 subagent 及续接能力。
+执行有工单的 `dw-impl` 流程或 `dw-fix` 需要当前环境提供 subagent 及续接能力。单工单由主会话直接委派，多工单还需要创建和续接独立实施会话的能力。
 
 ## 第三方依赖
 
