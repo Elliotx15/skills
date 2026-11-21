@@ -8,7 +8,9 @@ description: 对齐需求与方案，生成本地 spec，并按需拆分 tickets
 ## 依赖与调用约定
 
 - 按步骤使用已安装的 `grilling`、`to-spec`、`to-tickets` skill，通过当前环境支持的方式加载和执行。仅加载当前步骤需要的 skill；需要的 skill 不可用时，报告缺失项并停止依赖它的步骤。
-- 调用 `to-spec`、`to-tickets` skill 时，明确本流程使用本地文件存储产物，并传入下方的路径、状态和审阅约定。
+- 调用 `to-spec` 时，明确要求按其 `<spec-template>` 的章节、顺序和内容要求生成 spec。保留模板的章节标题，正文使用需求的语言。中文需求的 User Stories 按“作为……，我想……，以便……”逐条编写。拆票判断及理由只写入第 5 步的交付摘要。
+- 调用 `to-tickets` 生成本地工单时，明确要求按其 `<local-ticket-template>` 的字段、顺序和格式逐张生成工单。
+- 两次调用均传入下方适用的本地路径、状态和审阅约定，仅在这些明确规定的事项上覆盖子 skill 的默认约定。
 - 用户提供的 issue 引用用于读取需求、关联来源和确定 task name；本流程生成的 spec 与 tickets 保存到约定的本地路径。
 
 ## 步骤
