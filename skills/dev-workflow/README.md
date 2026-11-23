@@ -36,7 +36,7 @@ npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent uni
 
 - `dw-spec`：`grilling`、`to-spec`、`to-tickets`。
 - `dw-impl`：`tdd`、`using-git-worktrees`。
-- `dw-fix` 修复 review 中确认的行为问题时使用 `tdd`。
+- `dw-fix` 仅在修复 subagent 开始为已确认需要修复的 review 问题修改代码时使用 `tdd`。
 
 依赖来源、版本标签和上游路径统一以 [third-skills/skills.json](../../third-skills/skills.json) 为准；完整副本保存在 [skills/third-party](../third-party/)。维护和升级方式见 [仓库 README](../../README.md#维护第三方副本)。
 
