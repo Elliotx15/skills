@@ -13,12 +13,12 @@ description: 基于 spec 和可选 tickets 实现、集成并验收任务。按�
 
 ## 步骤
 
-1. 接受 spec 文件路径或 task name。提供 spec 路径时按该路径定位；提供 task name 时，从会话初始工作目录的 `.issues/<task name>/` 定位；无法确定时让用户决定。
-2. 检查 spec、tickets 是否符合下方路径约束且属于同一 task，不符合则说明理由并结束。tickets 目录可以不存在。读取 spec、tickets 及状态说明，确认涉及 repo、依赖与验收要求。
+1. 接受 spec 文件路径或 task name。提供 spec 路径时按该路径定位；仅提供 task name 时，从单仓的主检出根目录或跨仓项目约定的 workspace 根目录定位 `.scratch/<task name>/spec.md`；无法确定时让用户决定。
+2. 检查 spec、tickets 是否符合下方路径约束且属于同一 task，不符合则说明理由并结束。读取 spec 和已有的工单；只将 `issues/<NN>-<slug>.md` 识别为工单，未拆单时可省略该目录。按各参与仓的领域文档约定查阅相关词表和 ADR（有 `GLOSSARY-MAP.md` 时沿地图定位），核对依赖与验收要求。
 3. 根据 tickets 情况执行：
    - 有未完成 tickets：执行下方“tickets 编排与集成”。
    - 全部 tickets 为 `done`：执行下方“task 整体验收”。
-   - 没有 tickets：基于 spec，使用 `using-git-worktrees` skill 创建或复用各相关 repo 的任务分支和任务主 worktree；全部就绪后，再使用 `tdd` skill 实现。测试 seam 已预先批准。实现后执行下方“task 整体验收”。说明文件不计为 ticket。
+   - 没有 tickets：基于 spec，使用 `using-git-worktrees` skill 创建或复用各相关 repo 的任务分支和任务主 worktree；全部就绪后，再使用 `tdd` skill 实现。测试 seam 已预先批准。实现后执行下方“task 整体验收”。
 
 ## 测试与验收依据
 
@@ -29,7 +29,7 @@ description: 基于 spec 和可选 tickets 实现、集成并验收任务。按�
 
 ### 验收证据与复验
 
-- 逐项记录被测提交 SHA、worktree 及其干净状态、实际命令、退出码、覆盖范围、关键环境（包括配置、依赖、临时 overlay 或夹具替换），以及清理 worktree 后仍可访问的日志位置。标出跳过或未覆盖的检查。跨仓验收记录所有参与仓库的 SHA。
+- 主 agent 将工单和任务整体验收证据汇总到任务目录的 `acceptance.md`，注明对应的工单或整体验收。逐项记录被测提交 SHA、worktree 及其干净状态、实际命令、退出码、覆盖范围、关键环境（包括配置、依赖、临时 overlay 或夹具替换），以及清理 worktree 后仍可访问的日志位置。标出跳过或未覆盖的检查。跨仓验收记录所有参与仓库的 SHA。
 - 任务分支快进到已验证的同一 SHA 时，若验证时和当前工作区都干净，所需范围已覆盖，配置、依赖和其他运行条件一致，且无影响该项验收的 overlay 或夹具替换，可直接复用成功结果。工单或仓库指定实跑位置或阶段时，证据须来自该位置和阶段，否则按要求实跑。
 - 合流改变待交付代码时，在实际集成提交上复跑受影响的验收和共享入口。影响范围不明时，跑完整的相关套件。对缺少有效证据的检查逐项补跑。临时 overlay 或夹具替换只证明实际跑过的路径，验收默认接线时须移除替换再跑。
 
@@ -86,11 +86,7 @@ subagent 仅在同一 task 内复用，续接原会话上下文；无法续接�
 
 ## 路径与 worktree 约束
 
-- spec：`.issues/<task name>/<spec 文件>`，默认 `spec.md`。
-- tickets：`.issues/<task name>/tickets/`。
-- worktrees：`.issues/<task name>/worktrees/`。
-
-定位 spec 后，将其所在的 `.issues/<task name>/` 解析为绝对路径并固定为任务目录。tickets 和 worktrees 均位于此目录下，不因进入 repo、切换 worktree 或委派 subagent 而重新定位。
+定位 `.scratch/<task name>/spec.md` 后，将其父目录解析为绝对路径并固定为任务目录。工单位于该目录的 `issues/`，worktree 位于 `worktrees/`。向各执行方传入同一任务目录下的绝对路径。
 
 在已确定的任务目录下：
 

@@ -7,7 +7,7 @@ description: 对齐需求与方案，生成本地 spec，并按需拆分 tickets
 
 ## 依赖与调用约定
 
-- 按步骤使用已安装的 `grilling`、`to-spec`、`to-tickets` skill，通过当前环境支持的方式加载和执行。仅加载当前步骤需要的 skill；需要的 skill 不可用时，报告缺失项并停止依赖它的步骤。
+- 按当前步骤加载 `grilling`、`to-spec` 或 `to-tickets`。需要维护领域知识时加载 `domain-modeling`。若依赖缺失，报告缺失项并停止依赖它的步骤。
 - 调用 `to-spec` 时，明确要求按其 `<spec-template>` 的章节、顺序和内容要求生成 spec。保留模板的章节标题，正文使用需求的语言。中文需求的 User Stories 按“作为……，我想……，以便……”逐条编写。拆票判断及理由只写入第 5 步的交付摘要。
 - 调用 `to-tickets` 生成本地工单时，明确要求按其 `<local-ticket-template>` 的字段、顺序和格式逐张生成工单。
 - 两次调用均传入下方适用的本地路径、状态和审阅约定，仅在这些明确规定的事项上覆盖子 skill 的默认约定。
@@ -15,7 +15,9 @@ description: 对齐需求与方案，生成本地 spec，并按需拆分 tickets
 
 ## 步骤
 
-1. 使用 `grilling` skill 对齐需求与方案。请用户确认后再调用 `to-spec` skill。
+1. 使用 `grilling` 对齐需求与方案，请用户确认后再调用 `to-spec`。
+   - 查阅各参与仓已有的领域文档，优先遵循 `docs/agents/domain.md`。单一领域读取根目录 `GLOSSARY.md` 和相关 `docs/adr/`；有 `GLOSSARY-MAP.md` 时，沿地图读取相关领域的词表、ADR 及适用的系统级 ADR。
+   - 术语确认后用 `domain-modeling` 更新所属领域词表；符合该 skill 的决策记录标准时提议 ADR。跨仓共同决策优先存于共享文档仓；没有共享文档仓时放在契约归属仓的 `docs/adr/`，其他仓引用同一份。
 2. 使用 `to-spec` skill 生成 spec。
 3. 基于 spec 判断任务能否在一个新上下文中完成实现与验证：
    - 能：跳过第 4 步，进入第 5 步。
@@ -25,13 +27,12 @@ description: 对齐需求与方案，生成本地 spec，并按需拆分 tickets
 
 ## 产物路径约束
 
-流程开始时，从会话上下文确定并记录会话初始工作目录的绝对路径，作为产物根目录。单 repo 和多 repo 任务均使用此根目录；后续进入 repo 或 worktree 不改变它。
+需求范围确定后，单 repo 取该仓主检出根目录，多 repo 取项目约定的 workspace 根目录。优先从项目说明或用户提供的路径确定 workspace；归属有歧义时再确认。将 `.scratch/<task name>/` 解析为绝对路径，各参与仓和 worktree 共用这一个任务目录。
 
-以下路径均相对于产物根目录。调用 `to-spec`、`to-tickets` 时，传入解析后的绝对路径：
+调用 `to-spec`、`to-tickets` 时指定本地 Markdown tracker，并传入任务目录下的绝对路径：
 
-- spec：`.issues/<task name>/spec.md`
-- tickets：`.issues/<task name>/tickets/<NN>-<short-name>.md`，每张 ticket 一个文件，按依赖顺序编号。
-- ticket 状态说明：`.issues/<task name>/tickets/README.md`
+- spec：`spec.md`
+- tickets：`issues/<NN>-<slug>.md`，每张 ticket 一个文件，从 `01` 起按依赖顺序编号。
 
 `task name` 命名规则：
 
@@ -44,17 +45,3 @@ description: 对齐需求与方案，生成本地 spec，并按需拆分 tickets
 
 - spec 不维护状态；用户确认开始实现，即视为产物审阅通过。
 - 每张 ticket 使用 `Status` 字段记录状态，初始化为 `ready`。
-- 不在每张 ticket 中重复写入状态维护说明。生成 tickets 时，在其目录下创建 `README.md`，内容如下：
-
-```markdown
-# Ticket 状态
-
-每张 ticket 通过 `Status` 记录执行进度：
-
-- `ready`：初始化状态，尚未实现完成；实施过程中保持此状态。
-- `done`：实现完成，所有相关 repo 的改动均已提交，必要的集成已完成，并按本票文档通过测试与验收。
-
-由主 agent 核对上述完成条件后，将原始 ticket 的 `Status` 从 `ready` 改为 `done`。实现与合并 subagent 不修改 ticket 状态。
-
-全部 tickets 为 `done` 不等于 task 验收通过；仍须依据 spec 和所有 tickets 文档完成 task 整体测试与验收。
-```

@@ -8,6 +8,21 @@
 
 三个 skill 统一使用 [package.json](../../package.json) 的 `version`。升级方式见 [自研 Skill 版本](../../README.md#自研-skill-版本)。
 
+## 产物位置
+
+本地 Markdown tracker 使用上游布局。单仓从 repo 主检出根目录定位，跨仓从项目约定的 workspace 根目录定位。每个任务共用一份 spec。
+
+```text
+.scratch/<task name>/
+├── spec.md
+├── issues/01-<slug>.md       # 拆单时每张工单一个文件
+├── acceptance.md            # 实施验收证据，跨仓记录参与仓的 SHA 组合
+├── worktrees/               # 各仓任务主 worktree 和并行工单 worktree
+└── reviews/review-log.md    # 处理 PR/MR 评论时生成
+```
+
+长期领域知识跟随所属仓。单一领域使用 `GLOSSARY.md` 和 `docs/adr/`；多领域仓通过 `GLOSSARY-MAP.md` 定位各领域的词表和 ADR。跨仓项目可在共享文档仓用地图链接各仓词表，共同决策保留一份 ADR。
+
 ## 安装
 
 自研工作流和第三方依赖已包含在同一仓库中，使用下面的命令一次安装全部 11 个 skill。
@@ -34,9 +49,9 @@ npx skills@1.7.2 add git@github.com:Elliotx15/skills.git --skill '*' --agent uni
 
 ## 第三方依赖
 
-- `dw-spec`：`grilling`、`to-spec`、`to-tickets`。
+- `dw-spec`：`grilling`、`to-spec`、`to-tickets`；维护术语或 ADR 时使用 `domain-modeling`。
 - `dw-impl`：`tdd`、`using-git-worktrees`。
-- `dw-fix` 仅在修复 subagent 开始为已确认需要修复的 review 问题修改代码时使用 `tdd`。
+- `dw-fix` 仅在修复 subagent 开始为已确认需要修复的 review 问题修改代码时使用 `tdd`；更新领域文档时使用 `domain-modeling`。
 
 依赖来源、版本标签和上游路径统一以 [third-skills/skills.json](../../third-skills/skills.json) 为准；完整副本保存在 [skills/third-party](../third-party/)。维护和升级方式见 [仓库 README](../../README.md#维护第三方副本)。
 
